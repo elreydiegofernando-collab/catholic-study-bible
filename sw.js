@@ -16,21 +16,34 @@
  *    Offline, Next.js falls back to a full page load, which this worker serves.
  *
  * Bump VERSION to drop every saved copy after a breaking change.
+ * pages-v2 (2026-12-09): notes are stored as version 2 (several passages per
+ * note); an old page left open could write the old format back, so every
+ * saved page is replaced. The chapter pages also carry the WEB now.
  */
-const VERSION = "pages-v1";
+const VERSION = "pages-v2";
 const BASE = new URL("./", self.location.href).pathname; // "/catholic-study-bible/"
 const STATIC_CACHE = `csb-static-${VERSION}`;
 const PAGE_CACHE = `csb-pages-${VERSION}`;
 const DATA_CACHE = `csb-data-${VERSION}`;
 const OFFLINE_URL = `${BASE}offline/`;
-const LIMITS = { [STATIC_CACHE]: 300, [PAGE_CACHE]: 400, [DATA_CACHE]: 1500 };
+// The data cache holds chapter files plus, since 2026-12-02, word study files
+// and cross-references (one xr file and up to 12 small vt files per open), so
+// it keeps twice as many entries as before.
+const LIMITS = { [STATIC_CACHE]: 300, [PAGE_CACHE]: 400, [DATA_CACHE]: 3000 };
 const SLOW_NETWORK_MS = 3500;
 
 self.addEventListener("install", (event) => {
   event.waitUntil(
     caches
       .open(PAGE_CACHE)
-      .then((c) => c.addAll([new Request(OFFLINE_URL, { cache: "reload" }), new Request(BASE, { cache: "reload" })]))
+      // My notes (/my/) is saved at install so his notes open offline from the start.
+      .then((c) =>
+        c.addAll([
+          new Request(OFFLINE_URL, { cache: "reload" }),
+          new Request(BASE, { cache: "reload" }),
+          new Request(`${BASE}my/`, { cache: "reload" }),
+        ]),
+      )
       .catch(() => {})
       .then(() => self.skipWaiting()),
   );
@@ -84,7 +97,7 @@ async function networkFirst(request) {
     const response = await fetch(request);
     if (response.ok && response.type === "basic") put(DATA_CACHE, request, response.clone());
     return response;
-  } catch (err) {
+  } catch {
     const hit = await caches.match(request, { ignoreSearch: true });
     if (hit) return hit;
     return new Response(JSON.stringify({ error: "offline" }), { status: 503, headers: { "Content-Type": "application/json" } });
@@ -155,7 +168,7 @@ self.addEventListener("message", (event) => {
         const response = await fetch(key, { credentials: "same-origin" });
         const type = response.headers.get("content-type") || "";
         if (response.ok && !response.redirected && type.includes("text/html")) await put(PAGE_CACHE, key, response);
-      } catch (err) {
+      } catch {
         /* offline: nothing to save */
       }
     })(),

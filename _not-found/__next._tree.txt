@@ -1,2 +1,2 @@
-:HL["/catholic-study-bible/_next/static/chunks/34y_gq7h9nrir.css","style"]
-0:{"tree":{"name":"","param":null,"prefetchHints":4176,"slots":{"children":{"name":"/_not-found","param":null,"prefetchHints":4192,"slots":{"children":{"name":"__PAGE__","param":null,"prefetchHints":4256,"slots":null}}}}},"staleTime":300,"buildId":"-RB81ojwcCjBOOmXTF6l7"}
+:HL["/catholic-study-bible/_next/static/chunks/0snl1zmrwpikr.css","style"]
+0:{"tree":{"name":"","param":null,"prefetchHints":4112,"slots":{"children":{"name":"/_not-found","param":null,"prefetchHints":4160,"slots":{"children":{"name":"__PAGE__","param":null,"prefetchHints":4256,"slots":null}}}}},"staleTime":300,"buildId":"uviZ6S3RmxxZ9BmDjacqe"}
