@@ -1,0 +1,1 @@
+self.__SSG_MANIFEST=new Set(["\u002Fcanon-law\u002F[id]","\u002Fcouncils\u002F[id]","\u002Fdoctors\u002F[id]","\u002Fdogmas\u002F[id]","\u002Fplans\u002F[id]","\u002Fread\u002F[usfm]","\u002Fread\u002F[usfm]\u002F[chapter]","\u002Ftopics\u002F[id]"]);self.__SSG_MANIFEST_CB&&self.__SSG_MANIFEST_CB()
