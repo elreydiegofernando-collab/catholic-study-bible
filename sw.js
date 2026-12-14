@@ -36,12 +36,13 @@ self.addEventListener("install", (event) => {
   event.waitUntil(
     caches
       .open(PAGE_CACHE)
-      // My notes (/my/) is saved at install so his notes open offline from the start.
+      // My notes (/my/) and Study (/study/, the list of study areas) are saved at install so they open offline from the start.
       .then((c) =>
         c.addAll([
           new Request(OFFLINE_URL, { cache: "reload" }),
           new Request(BASE, { cache: "reload" }),
           new Request(`${BASE}my/`, { cache: "reload" }),
+          new Request(`${BASE}study/`, { cache: "reload" }),
         ]),
       )
       .catch(() => {})
