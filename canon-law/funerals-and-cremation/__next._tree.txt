@@ -1,5 +1,5 @@
-:HL["/catholic-study-bible/_next/static/chunks/3xrm784x3vu_1.css","style"]
+:HL["/catholic-study-bible/_next/static/chunks/1vpyw0sx45zx2.css","style"]
 :HL["/catholic-study-bible/_next/static/media/1497d94d4ac5c969-s.p.32itxo7y-xsdk.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
 :HL["/catholic-study-bible/_next/static/media/83afe278b6a6bb3c-s.p.27fa3ydrbgk29.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
 :HL["/catholic-study-bible/_next/static/media/e4505858a30c79c2-s.p.0tlhhw_qyyfys.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
-0:{"tree":{"name":"","param":null,"prefetchHints":4112,"slots":{"children":{"name":"canon-law","param":null,"prefetchHints":4160,"slots":{"children":{"name":"id","param":{"type":"d","key":"funerals-and-cremation","siblings":[]},"prefetchHints":4192,"slots":{"children":{"name":"__PAGE__","param":null,"prefetchHints":4256,"slots":null}}}}}}},"staleTime":300,"buildId":"_y3snoTOSJgxNUlf7wcYQ"}
+0:{"tree":{"name":"","param":null,"prefetchHints":4112,"slots":{"children":{"name":"canon-law","param":null,"prefetchHints":4160,"slots":{"children":{"name":"id","param":{"type":"d","key":"funerals-and-cremation","siblings":[]},"prefetchHints":4192,"slots":{"children":{"name":"__PAGE__","param":null,"prefetchHints":4256,"slots":null}}}}}}},"staleTime":300,"buildId":"y8W80dQiP_eMNX-45t47h"}
